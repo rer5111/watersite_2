@@ -79,7 +79,7 @@
 </div>
 
 <script>
-    const socket = new SockJS('http://localhost:8080/ws-minecraft');
+    const socket = new SockJS('/ws-minecraft');
     const stompClient = Stomp.over(socket);
 
     stompClient.connect({}, function (frame) {
@@ -101,7 +101,7 @@
         formData.append('message', message);
 
         try {
-            const response = await fetch('http://localhost:8080/api/minecraft-chat/send', {
+            const response = await fetch('/api/minecraft-chat/send', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded'
